@@ -1,0 +1,40 @@
+<main class="calculator">
+  <h1>Calculadora</h1>
+
+  <section class="screen" aria-label="Pantalla de la calculadora">
+    @if (calculator.expression()) {
+      <p class="expression" aria-label="Operación">{{ calculator.expression() }}</p>
+    } @else {
+      <p class="expression" aria-hidden="true">&nbsp;</p>
+    }
+    <output
+      class="display"
+      [class.error]="calculator.error()"
+      [attr.role]="calculator.error() ? 'alert' : null"
+      aria-live="polite"
+    >
+      {{ calculator.display() }}
+    </output>
+  </section>
+
+  <div class="keypad" aria-label="Teclado de la calculadora">
+    <button class="utility" type="button" (click)="press('clear')">C</button>
+    <button class="utility" type="button" aria-label="Borrar último dígito" (click)="press('backspace')">⌫</button>
+    <button class="operator" type="button" (click)="press('÷')">÷</button>
+    <button type="button" (click)="press('7')">7</button>
+    <button type="button" (click)="press('8')">8</button>
+    <button type="button" (click)="press('9')">9</button>
+    <button class="operator" type="button" (click)="press('×')">×</button>
+    <button type="button" (click)="press('4')">4</button>
+    <button type="button" (click)="press('5')">5</button>
+    <button type="button" (click)="press('6')">6</button>
+    <button class="operator" type="button" (click)="press('-')">−</button>
+    <button type="button" (click)="press('1')">1</button>
+    <button type="button" (click)="press('2')">2</button>
+    <button type="button" (click)="press('3')">3</button>
+    <button class="operator" type="button" (click)="press('+')">+</button>
+    <button class="zero" type="button" (click)="press('0')">0</button>
+    <button type="button" (click)="press('decimal')">.</button>
+    <button class="operator equals" type="button" (click)="press('equals')">=</button>
+  </div>
+</main>
